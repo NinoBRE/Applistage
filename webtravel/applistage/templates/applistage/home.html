@@ -1,0 +1,65 @@
+﻿{% extends 'applistage/base.html' %}
+{% block main %}
+<div class="p-5 bg-light rounded-3 mb-4">
+  <h1 class="display-5">Plateforme des stages</h1>
+  <p class="lead">Deposez, validez et consultez des offres de stage.</p>
+</div>
+<div class="row g-4 justify-content-center">
+
+  {% if not user.is_authenticated %}
+  <div class="col-md-6 col-lg-4">
+    <div class="card h-100 shadow-sm border-0">
+      <div class="card-body d-flex flex-column">
+        <div class="d-flex align-items-center mb-3">
+          <i class="bi bi-building fs-2 me-2 text-primary"></i>
+          <h5 class="card-title mb-0">Entreprises</h5>
+        </div>
+        <p class="card-text flex-grow-1">
+          Deposez vos offres de stage et rendez-les visibles aux etudiants de l'IUT.
+        </p>
+        <a class="btn btn-primary mt-2" href="{% url 'creerOffre' %}">
+          Deposer une offre
+        </a>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+
+  <div class="col-md-6 col-lg-4">
+    <div class="card h-100 shadow-sm border-0">
+      <div class="card-body d-flex flex-column">
+        <div class="d-flex align-items-center mb-3">
+          <i class="bi bi-mortarboard fs-2 me-2 text-success"></i>
+          <h5 class="card-title mb-0">Etudiants</h5>
+        </div>
+        <p class="card-text flex-grow-1">
+          Consultez les offres validees, accedez au detail et candidatez en ligne.
+        </p>
+        <a class="btn btn-outline-primary mt-2" href="{% url 'offres' %}">
+          Voir les offres
+        </a>
+      </div>
+    </div>
+  </div>
+
+  {% if user.is_staff %}
+  <div class="col-md-6 col-lg-4">
+    <div class="card h-100 shadow-sm border-0">
+      <div class="card-body d-flex flex-column">
+        <div class="d-flex align-items-center mb-3">
+          <i class="bi bi-clipboard-check fs-2 me-2 text-secondary"></i>
+          <h5 class="card-title mb-0">Responsables</h5>
+        </div>
+        <p class="card-text flex-grow-1">
+          Validez ou refusez les offres et suivez l'activite de la plateforme.
+        </p>
+        <a class="btn btn-outline-secondary mt-2" href="{% url 'admin_dashboard' %}">
+          Acceder au tableau de bord
+        </a>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+
+</div>
+{% endblock %}

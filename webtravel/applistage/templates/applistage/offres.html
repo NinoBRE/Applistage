@@ -1,0 +1,56 @@
+{% extends "applistage/base.html" %}
+{% block main %}
+<div class="container mt-4">
+  
+  <h1 class="mb-4 text-center">Liste des offres de stage</h1>
+
+  <form method="get" action="/offres/" class="mb-4 d-flex justify-content-center">
+    <input 
+      type="text" 
+      name="q" 
+      class="form-control w-50 me-2" 
+      placeholder="Rechercher une offre (titre, organisme, description...)" 
+      value="{{ query|default:'' }}"
+    >
+    <button type="submit" class="btn btn-primary">Rechercher</button>
+  </form>
+
+{% if messages %}
+  <div class="mb-3">
+    {% for message in messages %}
+      <div class="alert alert-{{ message.tags|default:'info' }} mb-2" role="alert">{{ message }}</div>
+    {% endfor %}
+  </div>
+{% endif %}
+
+{% if offres %}
+    <div class="row">
+      {% for offre in offres %}
+      <div class="col-md-6 col-lg-4 mb-4">
+        <div class="card shadow-sm h-100">
+          <div class="card-body">
+            <h5 class="card-title">{{ offre.Titre }}</h5>
+            <h6 class="text-muted">{{ offre.Organisme }}</h6>
+            <p class="card-text text-truncate">{{ offre.Description }}</p>
+            {% if user.is_staff or is_responsable %}
+              <span class="badge 
+                      {% if offre.Etat == 'VALIDEE' %}bg-success
+                      {% elif offre.Etat == 'REFUSEE' %}bg-danger
+                      {% elif offre.Etat == 'CLOTUREE' %}bg-secondary
+                      {% else %}bg-warning text-dark{% endif %}">
+                      {{ offre.get_Etat_display }}
+              </span>
+            {% endif %}
+            <a href="{% url 'offre_detail' offre.IDOffre %}" class="btn btn-outline-primary w-100 mt-3">
+              Voir les détails
+            </a>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="alert alert-warning text-center">Aucune offre trouvée.</div>
+  {% endif %}
+</div>
+{% endblock %}

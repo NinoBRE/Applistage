@@ -1,0 +1,4 @@
+/env
+/webtravel/db.sqlite3
+.vs
+__pycache__/

@@ -1,0 +1,28 @@
+{% load static %}
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container-fluid" href="#">
+        <img src="{% static 'applistage/img/436-4369822_angry-grandpa-png.png' %}" alt="logo" width="40" height="40">
+        Appli Stage
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarText" 
+            aria-controls="navbarText" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarText">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link active" href="/voyages/">Les voyages</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/villes/">Les villes</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/villes/add">Ajouter une ville</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/voyages/add">Ajouter un voyage</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>

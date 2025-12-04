@@ -1,0 +1,42 @@
+﻿{% extends 'applistage/base.html' %}
+{% block title %}Connexion{% endblock %}
+{% block main %}
+{% if user.is_staff or user.is_authenticated %}
+<h2>Vous êtes déjà connecté !</h2>
+<a class="btn btn-primary" href="{% url 'offres' %}">Accéder aux offres</a>
+{% else %}
+<div class="container mt-5">
+    <div class="card shadow-lg rounded-4">
+        <div class="card-body p-4">
+            {% if erreur %}
+            <div class="alert alert-danger" role="alert">
+                {{ erreur }}
+            </div>
+            {% endif %}
+            <form id="form_login" method="post" action="/connexion/">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label for="id_username">Identifiant</label>
+                    <input type="text" class="form-control" id="id_username" name="username" placeholder="Votre identifiant">
+                </div>
+                <div class="mb-3">
+                    <label for="id_password">Mot de passe</label>
+                    <input type="password" class="form-control" id="id_password" name="password" placeholder="Votre mot de passe">
+                </div>
+                <button type="submit" class="btn btn-primary">Se connecter</button>
+            </form>
+            <hr>
+            <div>
+                <small>
+                    Pas encore inscrit ?
+                    <a href="{% url 'register' %}">S'inscrire</a>
+                    <br>
+                    Mot de passe oublié ?
+                    <a href="{% url 'password_reset' %}">Renouveler votre mot de passe</a>
+                </small>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

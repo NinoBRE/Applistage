@@ -1,0 +1,60 @@
+﻿{% extends 'applistage/base.html' %}
+{% block title %} Inscription {% endblock %}
+{% block main %}
+<h2>Remplissez le formulaire d'inscription</h2>
+{% if erreur %}
+<div class="alert alert-danger" role="alert">{{ erreur }}</div>
+{% endif %}
+<div class="card shadow-lg rounded-4">
+    <div class="card-body p-4">
+        <form enctype="multipart/form-data" id="form_register" action="/inscription/" method="post">
+            {% csrf_token %}
+            <div class="mb-3">
+                <label for="id_username" class="form-label">Identifiant</label>
+                <input type="text" name="username" class="form-control" maxlength="50" required id="id_username" placeholder="Votre identifiant" value="{{ username|default:'' }}">
+            </div>
+            <div class="mb-3">
+                <label for="first_name" class="form-label">Prenom</label>
+                <input type="text" name="first_name" class="form-control" maxlength="50" required id="first_name" placeholder="Votre prenom" value="{{ first_name|default:'' }}">
+            </div>
+            <div class="mb-3">
+                <label for="last_name" class="form-label">Nom</label>
+                <input type="text" name="last_name" class="form-control" maxlength="50" required id="last_name" placeholder="Votre nom" value="{{ last_name|default:'' }}">
+            </div>
+            <div class="mb-3">
+                <label for="email" class="form-label">Email</label>
+                <input type="email" name="email" class="form-control" maxlength="80" required id="email" placeholder="Votre email" value="{{ email|default:'' }}">
+            </div>
+            <div class="mb-3">
+                <label for="id_password" class="form-label">Mot de passe</label>
+                <input type="password" name="password" class="form-control" maxlength="80" required id="id_password" placeholder="Votre mot de passe">
+            </div>
+            <div class="mb-3">
+                <label class="form-label d-block">Vous etes :</label>
+
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="role" id="role_etudiant" value="etudiant" required {% if role == 'etudiant' %}checked{% endif %}>
+                    <label class="form-check-label" for="role_etudiant">
+                        Etudiant
+                    </label>
+                </div>
+
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="role" id="role_entreprise" value="entreprise" required {% if role == 'entreprise' %}checked{% endif %}>
+                    <label class="form-check-label" for="role_entreprise">
+                        Entreprise
+                    </label>
+                </div>
+
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="role" id="role_responsable" value="responsable" required {% if role == 'responsable' %}checked{% endif %}>
+                    <label class="form-check-label" for="role_responsable">
+                        Responsable
+                    </label>
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary">S'inscrire</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

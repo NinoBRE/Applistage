@@ -1,0 +1,104 @@
+﻿{% extends 'applistage/base.html' %}
+
+{% block title %}
+Le detail d'une offre
+{% endblock %}
+
+{% block main %}
+    <div class="container mt-5">
+        {% if messages %}
+            <div class="mb-3">
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags|default:'info' }} mb-2" role="alert">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <div class="card shadow-lg rounded-4">
+            <div class="card-body p-4">
+                <h1 class="card-title mb-3">{{ offre.Titre }}</h1>
+                <h5 class="text-muted mb-4">{{ offre.Organisme }}</h5>
+
+                <p class="text-secondary">
+                    Publiee le {{ offre.DateHeureCreation|date:"d/m/Y a H:i" }}
+                </p>
+
+                <hr>
+
+                <h4>Description de l'offre</h4>
+                <p class="mt-3">{{ offre.Description|linebreaks }}</p>
+
+                <hr>
+
+                <h4>Contact</h4>
+                <ul class="list-unstyled mt-2">
+                    <li><strong>Nom :</strong> {{ offre.PrenomContact }} {{ offre.NomContact }}</li>
+                    <li><strong>Email :</strong> <a href="mailto:{{ offre.MailContact }}">{{ offre.MailContact }}</a></li>
+                </ul>
+
+                {% if user.is_staff or is_responsable %}
+                <hr>
+                    <h4>Etat de l'offre</h4>
+                    <span class="badge 
+                        {% if offre.Etat == 'VALIDEE' %}bg-success
+                        {% elif offre.Etat == 'REFUSEE' %}bg-danger
+                        {% elif offre.Etat == 'CLOTUREE' %}bg-secondary
+                        {% else %}bg-warning text-dark{% endif %}">
+                        {{ offre.get_Etat_display }}
+                    </span>
+                {% endif %}
+
+                {% if user.is_staff or is_responsable %}
+                <div class="mt-3 d-flex align-items-center gap-2 flex-wrap">
+                    <form method="post" action="{% if user.is_staff %}{% url 'changer_etat_offre' IDOffre=offre.IDOffre %}{% else %}{% url 'changer_etat_offre_responsable' IDOffre=offre.IDOffre %}{% endif %}" class="row gx-2 gy-2 align-items-center">
+                        {% csrf_token %}
+                        <div class="col-auto">
+                            <label for="etat" class="col-form-label">Changer l'etat :</label>
+                        </div>
+                        <div class="col-auto">
+                            <select name="etat" id="etat" class="form-select form-select-sm w-auto">
+                                {% for value, label in etats_disponibles %}
+                                    {% if user.is_staff or value == 'VALIDEE' or value == 'REFUSEE' %}
+                                    <option value="{{ value }}"{% if offre.Etat == value %} selected{% endif %}>{{ label }}</option>
+                                    {% endif %}
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-auto">
+                            <button type="submit" class="btn btn-outline-secondary btn-sm">Mettre a jour</button>
+                        </div>
+                    </form>
+                </div>
+                {% endif %}
+
+                {% if is_etudiant %}
+                <hr>
+
+                    <p class="mt-3">
+                        <strong>Nombre de candidatures :</strong> {{ offre.applications_count }}
+                    </p>
+                
+                
+                    {% if deja_candidater %}
+                        <div class="alert alert-info mt-3">
+                            Vous avez deja candidate a cette offre.
+                        </div>
+                    {% elif offre.Etat == "CLOTUREE" or offre.Etat == "REFUSEE" or offre.Etat == "ATTENTE" %}
+                        <div class="alert alert-danger mt-3">
+                            Cette offre n'est pas disponible pour candidater.
+                        </div>
+                    {% else %}
+                        <a href="{% url 'candidater_offre' offre.IDOffre %}"
+                           class="btn btn-success mt-3">
+                            Candidater a cette offre
+                        </a>
+                    {% endif %}
+                {% endif %}
+
+            </div>
+        </div>
+        <a href="{% url 'offres' %}" class="btn btn-outline-primary mt-4">Retour a la liste</a>
+    </div>
+{% endblock %}

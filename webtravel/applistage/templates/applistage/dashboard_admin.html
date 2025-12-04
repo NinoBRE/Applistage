@@ -1,0 +1,106 @@
+﻿{% extends 'applistage/base.html' %}
+{% block title %}Tableau de bord{% endblock %}
+{% block main %}
+<div class="container py-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h1 class="h3 mb-1">Tableau de bord administrateur</h1>
+      <p class="text-muted mb-0">Synthese des offres et des candidatures</p>
+    </div>
+    <a href="{% url 'home' %}" class="btn btn-outline-primary">Retour a l'accueil</a>
+  </div>
+
+  <div class="row g-3 mb-4">
+    <div class="col-md-4">
+      <div class="card shadow-sm h-100">
+        <div class="card-body">
+          <p class="text-muted mb-1">Offres recues</p>
+          <p class="display-6 mb-0">{{ total_offres }}</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card shadow-sm h-100">
+        <div class="card-body">
+          <p class="text-muted mb-1">Offres en cours</p>
+          <p class="display-6 mb-0">{{ offres_en_cours }}</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card shadow-sm h-100">
+        <div class="card-body">
+          <p class="text-muted mb-1">Candidatures deposees</p>
+          <p class="display-6 mb-0">{{ total_candidatures }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-lg-6">
+      <div class="card shadow-sm h-100">
+        <div class="card-header bg-white">
+          <h5 class="mb-0">Candidatures par etudiant</h5>
+        </div>
+        <div class="card-body">
+          {% if candidatures_par_etudiant %}
+          <div class="table-responsive">
+            <table class="table table-sm align-middle">
+              <thead>
+                <tr>
+                  <th>Etudiant</th>
+                  <th class="text-end">Nombre</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for item in candidatures_par_etudiant %}
+                <tr>
+                  <td>{{ item.Etudiant__username|default:'(inconnu)' }}</td>
+                  <td class="text-end">{{ item.total }}</td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+          {% else %}
+            <p class="text-muted mb-0">Aucune candidature pour l'instant.</p>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-6">
+      <div class="card shadow-sm h-100">
+        <div class="card-header bg-white">
+          <h5 class="mb-0">Candidatures par mois (12 derniers mois)</h5>
+        </div>
+        <div class="card-body">
+          {% if candidatures_par_mois %}
+          <div class="table-responsive">
+            <table class="table table-sm align-middle">
+              <thead>
+                <tr>
+                  <th>Mois</th>
+                  <th class="text-end">Nombre</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for item in candidatures_par_mois %}
+                <tr>
+                  <td>{{ item.label }}</td>
+                  <td class="text-end">{{ item.total }}</td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+          {% else %}
+            <p class="text-muted mb-0">Pas encore de candidatures enregistrees.</p>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

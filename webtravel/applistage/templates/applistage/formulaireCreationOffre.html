@@ -1,0 +1,93 @@
+{% extends 'applistage/base.html' %}
+{% block main %}
+{% load static %}
+<div class="container py-5">
+  <div class="mx-auto" style="max-width: 800px;">
+    
+    <h2 class="fw-bold text-center mb-4">
+      <i class="bi bi-file-earmark-text"></i> Déposer une offre
+    </h2>
+
+    <!-- Card -->
+    <div class="card modern-card p-4">
+
+        <form enctype="multipart/form-data" method="post" action="/offres/create">
+            {% csrf_token %}
+
+            <div class="row g-4">
+
+                <!-- Organisme -->
+                <div class="col-md-6">
+                    <label class="form-label">Organisme</label>
+                    <div class="input-wrapper">
+                        <i class="bi bi-building input-icon"></i>
+                        {{ form.Organisme }}
+                    </div>
+                </div>
+
+                <!-- NomContact -->
+                <div class="col-md-6">
+                    <label class="form-label">Nom du contact</label>
+                    <div class="input-wrapper">
+                        <i class="bi bi-person input-icon"></i>
+                        {{ form.NomContact }}
+                    </div>
+                </div>
+
+                <!-- PrenomContact -->
+                <div class="col-md-6">
+                    <label class="form-label">Prénom du contact</label>
+                    <div class="input-wrapper">
+                        <i class="bi bi-person input-icon"></i>
+                        {{ form.PrenomContact }}
+                    </div>
+                </div>
+
+                <!-- MailContact -->
+                <div class="col-md-6">
+                    <label class="form-label">Email du contact</label>
+                    <div class="input-wrapper">
+                        <i class="bi bi-envelope input-icon"></i>
+                        {{ form.MailContact }}
+                    </div>
+                </div>
+
+                <!-- Titre -->
+                <div class="col-12">
+                    <label class="form-label">Titre de l'offre</label>
+                    <div class="input-wrapper">
+                        <i class="bi bi-journal-text input-icon"></i>
+                        {{ form.Titre }}
+                    </div>
+                </div>
+
+                <!-- Description -->
+                <div class="col-12">
+                    <label class="form-label">Description</label>
+                    <div class="input-wrapper textarea-wrapper">
+                        <i class="bi bi-card-text input-icon"></i>
+                        {{ form.Description }}
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Bouton -->
+            <div class="submit-zone">
+                <button class="btn btn-primary btn-pill">Envoyer</button>
+            </div>
+
+        </form>
+
+    </div>
+
+    <div class="text-center mt-4">
+      <a href="{% url 'home' %}" class="btn btn-outline-secondary rounded-pill px-4">
+        Retour à l'accueil
+      </a>
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}
